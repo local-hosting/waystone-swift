@@ -19,5 +19,5 @@ jobs:
 
       - name: Core + contract tests (parity)
         run: |
-          swift test --filter GeoKitCoreTests
-          swift test --filter GeoKitContractTests
+          swift test --filter WaystoneCoreTests
+          swift test --filter WaystoneContractTests

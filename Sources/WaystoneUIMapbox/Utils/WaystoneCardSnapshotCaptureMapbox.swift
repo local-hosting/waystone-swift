@@ -1,0 +1,40 @@
+#if os(iOS) || os(visionOS)
+
+import CoreLocation
+import WaystoneContract
+import WaystoneUI
+import MapboxMaps
+import UIKit
+
+enum WaystoneCardSnapshotCaptureMapbox {
+    /// Unit tests inject a deterministic bitmap — production leaves this nil.
+    static var testingBackgroundCapture: ((MapContentRequest, CGSize) async throws -> UIImage?)?
+
+    static func capture(
+        request: MapContentRequest,
+        size: CGSize,
+        priority: MapSnapshotPriority
+    ) async throws -> UIImage? {
+        // Back/fan cards fetch a flat image over HTTP so they never run the GPU
+        // Snapshotter — only the live front card (.top) uses the on-device path.
+        if priority == .background {
+            if let testingBackgroundCapture {
+                return try await testingBackgroundCapture(request, size)
+            }
+            return try await WaystoneMapboxStaticImageService.capture(request: request, size: size)
+        }
+        let frame = MapCameraFrameResolver.resolve(for: request)
+        let viewport = WaystoneMapViewport.from(frame)
+        let zoom = frame.zoom
+        return await WaystoneSnapshotService.capture(
+            viewport: viewport,
+            size: size,
+            styleURI: request.mapStyleURI,
+            priority: priority,
+            pins: request.pins,
+            selectedPinId: request.selectedPinId,
+            zoom: zoom
+        )
+    }
+}
+#endif

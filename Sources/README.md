@@ -2,16 +2,16 @@
 
 | Folder | Layer | TypeScript |
 |--------|--------|------------|
-| **`GeoKitCore/`** | Utils + shared types | `geokit/src/utils/geo`, `geokit/src/utils/h3` |
-| **`GeoKitContract/`** | Map contract | `geokit/src/utils/geo/src/contract` |
-| **`GeoKitUI/`** | Shared map UI (MapKit) | `geokit/src/ui/` |
-| **`GeoKitUIMapbox/`** | Mapbox map UI | `geokit/src/providers/mapbox/ui` |
-| **`GeoKit/`** | Umbrella registration | — |
+| **`WaystoneCore/`** | Utils + shared types | `waystone/src/core`, `waystone/src/h3` |
+| **`WaystoneContract/`** | Map contract | `waystone/src/core/contract` |
+| **`WaystoneUI/`** | Shared map UI (MapKit) | `waystone/src/ui/` |
+| **`WaystoneUIMapbox/`** | Mapbox map UI | `waystone/src/providers/mapbox/ui` |
+| **`Waystone/`** | Umbrella registration | — |
 
 ```text
-Utils     → GeoKitCore/Utils/*
-Contract  → GeoKitContract/*
-UI        → GeoKitUI/*, GeoKitUIMapbox/*
+Utils     → WaystoneCore/Utils/*
+Contract  → WaystoneContract/*
+UI        → WaystoneUI/*, WaystoneUIMapbox/*
 ```
 
 Full map: [docs/folder-structure.md](../docs/folder-structure.md).

@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "GeoKit",
+    name: "Waystone",
     platforms: [
         .iOS(.v17),
         .macOS(.v14),
@@ -10,11 +10,11 @@ let package = Package(
         .visionOS(.v1),
     ],
     products: [
-        .library(name: "GeoKitCore", targets: ["GeoKitCore"]),
-        .library(name: "GeoKitContract", targets: ["GeoKitContract"]),
-        .library(name: "GeoKitUI", targets: ["GeoKitUI"]),
-        .library(name: "GeoKitUIMapbox", targets: ["GeoKitUIMapbox"]),
-        .library(name: "GeoKit", type: .dynamic, targets: ["GeoKit"]),
+        .library(name: "WaystoneCore", targets: ["WaystoneCore"]),
+        .library(name: "WaystoneContract", targets: ["WaystoneContract"]),
+        .library(name: "WaystoneUI", targets: ["WaystoneUI"]),
+        .library(name: "WaystoneUIMapbox", targets: ["WaystoneUIMapbox"]),
+        .library(name: "Waystone", type: .dynamic, targets: ["Waystone"]),
     ],
     dependencies: [
         .package(url: "https://github.com/mapbox/mapbox-maps-ios.git", exact: "11.26.0"),
@@ -24,63 +24,63 @@ let package = Package(
         // Uber H3 (v4.4.1) as a prebuilt binary so no C source target is compiled —
         // avoids the Xcode 26 explicit-clang-modules failure for SPM C targets.
         .binaryTarget(
-            name: "GeoKitCh3",
+            name: "Ch3",
             path: "Vendor/Ch3.xcframework"
         ),
         .target(
-            name: "GeoKitCore",
+            name: "WaystoneCore",
             dependencies: [
-                .target(name: "GeoKitCh3", condition: .when(platforms: [.iOS, .macOS])),
+                .target(name: "Ch3", condition: .when(platforms: [.iOS, .macOS])),
                 .product(name: "Turf", package: "turf-swift"),
             ]
         ),
         .target(
-            name: "GeoKitContract"
+            name: "WaystoneContract"
         ),
         .target(
-            name: "GeoKitUI",
+            name: "WaystoneUI",
             dependencies: [
-                .target(name: "GeoKitContract"),
-                .target(name: "GeoKitCore"),
+                .target(name: "WaystoneContract"),
+                .target(name: "WaystoneCore"),
             ]
         ),
         .target(
-            name: "GeoKitUIMapbox",
+            name: "WaystoneUIMapbox",
             dependencies: [
-                .target(name: "GeoKitContract"),
-                .target(name: "GeoKitUI"),
+                .target(name: "WaystoneContract"),
+                .target(name: "WaystoneUI"),
                 .product(name: "MapboxMaps", package: "mapbox-maps-ios", condition: .when(platforms: [.iOS, .visionOS])),
             ]
         ),
         .target(
-            name: "GeoKit",
+            name: "Waystone",
             dependencies: [
-                "GeoKitCore",
-                "GeoKitContract",
-                "GeoKitUI",
-                .target(name: "GeoKitUIMapbox", condition: .when(platforms: [.iOS, .visionOS])),
+                "WaystoneCore",
+                "WaystoneContract",
+                "WaystoneUI",
+                .target(name: "WaystoneUIMapbox", condition: .when(platforms: [.iOS, .visionOS])),
             ]
         ),
         .testTarget(
-            name: "GeoKitCoreTests",
-            dependencies: ["GeoKitCore", "GeoKitContract"],
+            name: "WaystoneCoreTests",
+            dependencies: ["WaystoneCore", "WaystoneContract"],
             resources: [.process("Fixtures")]
         ),
         .testTarget(
-            name: "GeoKitContractTests",
-            dependencies: ["GeoKitContract"]
+            name: "WaystoneContractTests",
+            dependencies: ["WaystoneContract"]
         ),
         .testTarget(
-            name: "GeoKitUITests",
-            dependencies: ["GeoKitUI", "GeoKitContract"],
+            name: "WaystoneUITests",
+            dependencies: ["WaystoneUI", "WaystoneContract"],
             resources: [.process("Fixtures")]
         ),
         .testTarget(
-            name: "GeoKitUIMapboxTests",
+            name: "WaystoneUIMapboxTests",
             dependencies: [
-                "GeoKitContract",
-                "GeoKitUI",
-                "GeoKitUIMapbox",
+                "WaystoneContract",
+                "WaystoneUI",
+                "WaystoneUIMapbox",
                 .product(name: "MapboxMaps", package: "mapbox-maps-ios", condition: .when(platforms: [.iOS, .visionOS])),
             ]
         ),

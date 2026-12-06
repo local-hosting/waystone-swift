@@ -1,0 +1,499 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		GKTA001 /* WaystoneTestAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = GKTA101 /* WaystoneTestAppApp.swift */; };
+		GKTA002 /* WaystoneDemoRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = GKTA102 /* WaystoneDemoRootView.swift */; };
+		GKTA003 /* WaystoneDemoPlaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = GKTA103 /* WaystoneDemoPlaces.swift */; };
+		GKTA005 /* WaystoneDemoConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = GKTA105 /* WaystoneDemoConstants.swift */; };
+		GKTA006 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = GKTA106 /* Assets.xcassets */; };
+		GKTA008 /* Waystone in Frameworks */ = {isa = PBXBuildFile; productRef = GKTAP03 /* Waystone */; };
+		GKTA009 /* WaystoneContract in Frameworks */ = {isa = PBXBuildFile; productRef = GKTAP04 /* WaystoneContract */; };
+		GKTA00A /* Waystone in Embed Frameworks */ = {isa = PBXBuildFile; productRef = GKTAP03 /* Waystone */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		GKTA00C /* WaystoneUI in Frameworks */ = {isa = PBXBuildFile; productRef = GKTAP07 /* WaystoneUI */; };
+		GKTA010 /* WaystoneDemoCardSwitchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = GKTA112 /* WaystoneDemoCardSwitchUITests.swift */; };
+		GKTA011 /* WaystoneDemoMapRegressionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = GKTA114 /* WaystoneDemoMapRegressionUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		GKTA520 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = GKTA701 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = GKTA501;
+			remoteInfo = WaystoneTestApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		GKTA201 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				GKTA00A /* Waystone in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		GKTA101 /* WaystoneTestAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaystoneTestAppApp.swift; sourceTree = "<group>"; };
+		GKTA102 /* WaystoneDemoRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaystoneDemoRootView.swift; sourceTree = "<group>"; };
+		GKTA103 /* WaystoneDemoPlaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaystoneDemoPlaces.swift; sourceTree = "<group>"; };
+		GKTA105 /* WaystoneDemoConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaystoneDemoConstants.swift; sourceTree = "<group>"; };
+		GKTA106 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		GKTA107 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		GKTA108 /* WaystoneTestApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WaystoneTestApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		GKTA112 /* WaystoneDemoCardSwitchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaystoneDemoCardSwitchUITests.swift; sourceTree = "<group>"; };
+		GKTA114 /* WaystoneDemoMapRegressionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaystoneDemoMapRegressionUITests.swift; sourceTree = "<group>"; };
+		GKTA113 /* WaystoneTestAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WaystoneTestAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		GKTA301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				GKTA008 /* Waystone in Frameworks */,
+				GKTA009 /* WaystoneContract in Frameworks */,
+				GKTA00C /* WaystoneUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		GKTA312 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		GKTA401 = {
+			isa = PBXGroup;
+			children = (
+				GKTA402 /* WaystoneTestApp */,
+				GKTA404 /* WaystoneTestAppUITests */,
+				GKTA403 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		GKTA402 /* WaystoneTestApp */ = {
+			isa = PBXGroup;
+			children = (
+				GKTA101 /* WaystoneTestAppApp.swift */,
+				GKTA102 /* WaystoneDemoRootView.swift */,
+				GKTA103 /* WaystoneDemoPlaces.swift */,
+				GKTA105 /* WaystoneDemoConstants.swift */,
+				GKTA106 /* Assets.xcassets */,
+				GKTA107 /* Info.plist */,
+			);
+			path = WaystoneTestApp;
+			sourceTree = "<group>";
+		};
+		GKTA403 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				GKTA108 /* WaystoneTestApp.app */,
+				GKTA113 /* WaystoneTestAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		GKTA404 /* WaystoneTestAppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				GKTA112 /* WaystoneDemoCardSwitchUITests.swift */,
+				GKTA114 /* WaystoneDemoMapRegressionUITests.swift */,
+			);
+			path = WaystoneTestAppUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		GKTA501 /* WaystoneTestApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = GKTA601 /* Build configuration list for PBXNativeTarget "WaystoneTestApp" */;
+			buildPhases = (
+				GKTA502 /* Sources */,
+				GKTA301 /* Frameworks */,
+				GKTA503 /* Resources */,
+				GKTA201 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WaystoneTestApp;
+			packageProductDependencies = (
+				GKTAP03 /* Waystone */,
+				GKTAP04 /* WaystoneContract */,
+				GKTAP07 /* WaystoneUI */,
+			);
+			productName = WaystoneTestApp;
+			productReference = GKTA108 /* WaystoneTestApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		GKTA511 /* WaystoneTestAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = GKTA611 /* Build configuration list for PBXNativeTarget "WaystoneTestAppUITests" */;
+			buildPhases = (
+				GKTA512 /* Sources */,
+				GKTA312 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				GKTA521 /* PBXTargetDependency */,
+			);
+			name = WaystoneTestAppUITests;
+			productName = WaystoneTestAppUITests;
+			productReference = GKTA113 /* WaystoneTestAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		GKTA701 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					GKTA501 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					GKTA511 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = GKTA501;
+					};
+				};
+			};
+			buildConfigurationList = GKTA801 /* Build configuration list for PBXProject "WaystoneTestApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = GKTA401;
+			packageReferences = (
+				GKTAP01 /* XCLocalSwiftPackageReference ".." */,
+			);
+			productRefGroup = GKTA403 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				GKTA501 /* WaystoneTestApp */,
+				GKTA511 /* WaystoneTestAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		GKTA503 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				GKTA006 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		GKTA502 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				GKTA001 /* WaystoneTestAppApp.swift in Sources */,
+				GKTA002 /* WaystoneDemoRootView.swift in Sources */,
+				GKTA003 /* WaystoneDemoPlaces.swift in Sources */,
+				GKTA005 /* WaystoneDemoConstants.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		GKTA512 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				GKTA010 /* WaystoneDemoCardSwitchUITests.swift in Sources */,
+				GKTA011 /* WaystoneDemoMapRegressionUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		GKTA521 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = GKTA501 /* WaystoneTestApp */;
+			targetProxy = GKTA520 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		GKTA901 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = TYLC4CYMK4;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		GKTA902 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = TYLC4CYMK4;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		GKTA903 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WaystoneTestApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WaystoneTest;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ca.corio.waystone-test";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		GKTA904 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WaystoneTestApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WaystoneTest;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ca.corio.waystone-test";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		GKTA905 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ca.corio.waystone-test.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WaystoneTestApp;
+			};
+			name = Debug;
+		};
+		GKTA906 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ca.corio.waystone-test.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WaystoneTestApp;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		GKTA601 /* Build configuration list for PBXNativeTarget "WaystoneTestApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				GKTA903 /* Debug */,
+				GKTA904 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		GKTA611 /* Build configuration list for PBXNativeTarget "WaystoneTestAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				GKTA905 /* Debug */,
+				GKTA906 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		GKTA801 /* Build configuration list for PBXProject "WaystoneTestApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				GKTA901 /* Debug */,
+				GKTA902 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		GKTAP01 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		GKTAP03 /* Waystone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = GKTAP01 /* XCLocalSwiftPackageReference ".." */;
+			productName = Waystone;
+		};
+		GKTAP04 /* WaystoneContract */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = GKTAP01 /* XCLocalSwiftPackageReference ".." */;
+			productName = WaystoneContract;
+		};
+		GKTAP07 /* WaystoneUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = GKTAP01 /* XCLocalSwiftPackageReference ".." */;
+			productName = WaystoneUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = GKTA701 /* Project object */;
+}
