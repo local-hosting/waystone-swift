@@ -8,8 +8,8 @@ Contract types live in **`WaystoneContract`** (`MapOffline.swift`, `MapOfflinePo
 
 - **`MapCameraStore`** already persists camera per `mapId` (`UserDefaults`).
 - **`WaystoneMapProviderSnapshotCache`** is in-memory today; Tier B adds disk persistence for snapshot fallback.
-- **`WaystoneMapboxOfflineRegionStore`** (`WaystoneUIMapbox`) — Mapbox `TileStore` offline regions keyed by `mapId`.
-- **MapKit** reports best-effort coverage only (`MapOfflinePlatform.nativeMapKit`).
+- **`WaystoneMapboxOfflineRegionStore`** (`WaystoneUIMapbox`) — opt-in Mapbox `TileStore` offline regions keyed by `mapId`. The region descriptor requests a persistent style pack as well as tiles; style packs may be shared by multiple regions and are not removed when a region is removed.
+- **MapKit** does not provide equivalent downloadable offline regions through this integration (`MapOfflinePlatform.nativeMapKit`).
 
 ## Tier D context load hook
 
