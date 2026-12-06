@@ -1,0 +1,19 @@
+#if os(iOS) || os(visionOS) || os(tvOS) || os(macOS)
+
+import SwiftUI
+
+/// Aspect-fills a slot with a peek snapshot — always fills the container width-to-height.
+struct WaystoneSnapshotImageFill: View {
+    let image: WaystonePlatformImage
+    var alignment: Alignment = .center
+
+    var body: some View {
+        Image(waystoneImage: image)
+            .resizable()
+            .interpolation(.high)
+            .aspectRatio(contentMode: .fill)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
+            .clipped()
+    }
+}
+#endif

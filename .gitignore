@@ -9,8 +9,8 @@ Package.resolved
 build/
 **/build/
 .captures/
-/GeoKitTestApp/.derivedData
-/GeoKitTestApp/.logs
+/WaystoneTestApp/.derivedData
+/WaystoneTestApp/.logs
 /.logs
 
 # Cursor local agent config (rules, mcp, hooks) — not versioned

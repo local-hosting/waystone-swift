@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-swift build --target GeoKitCoreTests
-swift build --target GeoKitContractTests
-swift test --skip-build --filter GeoKitCoreTests
-swift test --skip-build --filter GeoKitContractTests
+swift build --target WaystoneCoreTests
+swift build --target WaystoneContractTests
+swift test --skip-build --filter WaystoneCoreTests
+swift test --skip-build --filter WaystoneContractTests

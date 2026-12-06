@@ -1,6 +1,6 @@
-> **Canonical parity doc:** [`geokit/docs/parity.md`](../geokit/docs/parity.md) — module map, fixture CI, **API cheat sheet** (Tier 1 / 1.5 / Turf rules).
+> **Canonical parity doc:** [`waystone/docs/parity.md`](../waystone/docs/parity.md) — module map, fixture CI, **API cheat sheet** (Tier 1 / 1.5 / Turf rules).
 
-# Swift GeoKit parity (Swift-only notes)
+# Swift Waystone parity (Swift-only notes)
 
 Provider checklist: [`providers.md`](providers.md).
 
@@ -9,47 +9,47 @@ Provider checklist: [`providers.md`](providers.md).
 From the local-hosting repo root:
 
 ```bash
-bash geokit/src/utils/geo/scripts/verify-parity.sh
+bash waystone/src/core/scripts/verify-parity.sh
 ```
 
-Or from `geokit/`: `yarn verify:parity`. Export / drift-check details: [geokit `parity.md` — Fixture contract](../geokit/docs/parity.md#fixture-contract).
+Or from `waystone/`: `yarn verify:parity`. Export / drift-check details: [waystone `parity.md` — Fixture contract](../waystone/docs/parity.md#fixture-contract).
 
 ## Tier 2 — offline policy fixtures
 
-`offline` in `parity-fixtures.json` locks zoom clamp, tile count, coverage thresholds, and the oversized-prefetch error. `GeoKitCoreTests` checks `MapOfflinePolicyResolver` against those numbers. Lifecycle timing stays a conceptual mirror.
+`offline` in `parity-fixtures.json` locks zoom clamp, tile count, coverage thresholds, and the oversized-prefetch error. `WaystoneCoreTests` checks `MapOfflinePolicyResolver` against those numbers. Lifecycle timing stays a conceptual mirror.
 
 ## Tier 2 — map UI lifecycle
 
-| Node (`@local-hosting/geokit/ui`, contract) | Swift |
+| Node (`@local-hosting/waystone/ui`, contract) | Swift |
 |------|-------|
-| `ensureMapReady` / bootstrap phases | `GeoKitMapBootstrap.prepareMapbox()` |
-| placeholder / snapshot / live | `MapContentPhase`, `MapContentPhaseResolver`, `GeoKitMapContentWithLifecycle` |
-| `MapStagePolicyResolver` | `MapStagePolicyResolver` (GeoKitContract) |
-| `whenStyleReady`, `delayForWebGLRelease` | `GeoKitMapLifecycle.waitForStyleReady`, `.delayForWebGLRelease` |
-| `STUCK_PLACEHOLDER_MS`, WebGL budget | `GeoKitMapLifecycleConstants` |
+| `ensureMapReady` / bootstrap phases | `WaystoneMapBootstrap.prepareMapbox()` |
+| placeholder / snapshot / live | `MapContentPhase`, `MapContentPhaseResolver`, `WaystoneMapContentWithLifecycle` |
+| `MapStagePolicyResolver` | `MapStagePolicyResolver` (WaystoneContract) |
+| `whenStyleReady`, `delayForWebGLRelease` | `WaystoneMapLifecycle.waitForStyleReady`, `.delayForWebGLRelease` |
+| `STUCK_PLACEHOLDER_MS`, WebGL budget | `WaystoneMapLifecycleConstants` |
 
 ## Web-only map surface
 
-`@local-hosting/geokit/ui/elements-lite` (custom-element slim embed) has **no Swift module**. Parity for lifecycle and offline policy stays on **Tier 2** (`GeoKitUI`, `GeoKitContract`); use native map hosts (MapKit / Mapbox) instead of DOM elements.
+`@local-hosting/waystone/ui/elements-lite` (custom-element slim embed) has **no Swift module**. Parity for lifecycle and offline policy stays on **Tier 2** (`WaystoneUI`, `WaystoneContract`); use native map hosts (MapKit / Mapbox) instead of DOM elements.
 
 ## Swift-specific behavior
 
 - **`fitViewport(mapSize:)`** — size-aware zoom on `BoundsCalculator` (no Node equivalent).
-- **`Buffer.bufferLine` / `bufferPolygon`** — throw `BufferError.unsupportedGeometry` (use Node `@local-hosting/geokit/core/turf` or point buffers only).
+- **`Buffer.bufferLine` / `bufferPolygon`** — throw `BufferError.unsupportedGeometry` (use Node `@local-hosting/waystone/core/turf` or point buffers only).
 - **Point buffer rings** — Turf Swift circle (`vertices + 1`); Node `bufferPoint` is turf-free spherical (fixture tolerances cover drift).
 - **GeoJSON repair** — ring close + dedupe parity; no Turf sliver/area filters from Node.
-- **API shape** — Swift also exposes **Node export names** (`calculateCenterAndZoom`, `encodeGeohash`, `validateOfflinePrefetchRequest`, `interpolateAlongPath`, …) via top-level functions and files mirroring `geokit/src/core/src/utils/*` (e.g. `bounds/CalculateZoom.swift`, `contract/Offline.swift`). Abbreviated enum helpers (`BoundsCalculator.centerAndZoom`, `Interpolation.alongPath`) remain for idiomatic Swift.
+- **API shape** — Swift also exposes **Node export names** (`calculateCenterAndZoom`, `encodeGeohash`, `validateOfflinePrefetchRequest`, `interpolateAlongPath`, …) via top-level functions and files mirroring `waystone/src/core/utils/*` (e.g. `bounds/CalculateZoom.swift`, `contract/Offline.swift`). Abbreviated enum helpers (`BoundsCalculator.centerAndZoom`, `Interpolation.alongPath`) remain for idiomatic Swift.
 
 ## Map provider switching
 
 | Node | Swift |
 |------|-------|
 | `MapStaticProviderId` (`maptiler` \| `mapbox`) | `MapProviderId` (`mapbox` \| `apple`) |
-| `configure({ maptiler, mapbox })` | `GeoKitMapProviderRegistry.configure(provider:mapbox:apple:)` |
-| `GEOKIT_MAP_PROVIDER` / `MAP_PROVIDER` env | Same keys + `Info.plist` `GEOKIT_MAP_PROVIDER` |
+| `configure({ maptiler, mapbox })` | `WaystoneMapProviderRegistry.configure(provider:mapbox:apple:)` |
+| `WAYSTONE_MAP_PROVIDER` / `MAP_PROVIDER` env | Same keys + `Info.plist` `WAYSTONE_MAP_PROVIDER` |
 | `provider="mapbox"` on map element | `MapContentRequest.mapProviderId` per map |
 
-MapKit: `GeoKitMapKitMapContent`; Mapbox: `GeoKitMapboxMapContent`. Default **mapbox** on iOS (incl. CarPlay) and visionOS; **apple** on tvOS (no Mapbox SDK).
+MapKit: `WaystoneMapKitMapContent`; Mapbox: `WaystoneMapboxMapContent`. Default **mapbox** on iOS (incl. CarPlay) and visionOS; **apple** on tvOS (no Mapbox SDK).
 
 ## Platform support (live maps)
 
@@ -65,9 +65,9 @@ Full matrix: [`platforms.md`](platforms.md).
 
 - `Interpolation.alongPath` ↔ `interpolateAlongPath`
 - `Bearing.randomPointInCircle` / `randomPointInCircleKm` ↔ `randomPointInCircle`
-- `GeoKitColor`, `GeoKitPaletteCycler` ↔ geokit color utils
+- `WaystoneColor`, `WaystonePaletteCycler` ↔ waystone color utils
 - `Easing.easeInOutCubic` ↔ `easeInOutCubic`
-- `GeoKitRouteProgressGradient` ↔ `buildRouteProgressGradient`
-- `GeoKitMapViewportSettledCoordinator` / `GeoKitMapboxViewportSettled` ↔ `onMapViewportSettled`
+- `WaystoneRouteProgressGradient` ↔ `buildRouteProgressGradient`
+- `WaystoneMapViewportSettledCoordinator` / `WaystoneMapboxViewportSettled` ↔ `onMapViewportSettled`
 
-Offline: [`offline.md`](offline.md) · [geokit `offline.md`](../geokit/docs/offline.md).
+Offline: [`offline.md`](offline.md) · [waystone `offline.md`](../waystone/docs/offline.md).

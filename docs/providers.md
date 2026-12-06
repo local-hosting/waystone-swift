@@ -1,25 +1,25 @@
 # Map provider alignment
 
-See also [`geokit/docs/providers.md`](../geokit/docs/providers.md) (canonical cross-platform overview).
+See also [`waystone/docs/providers.md`](../waystone/docs/providers.md) (canonical cross-platform overview).
 
 ## Platform matrix
 
-| Concern | TypeScript (`geokit`) | Swift (`GeoKitContract`) |
+| Concern | TypeScript (`waystone`) | Swift (`WaystoneContract`) |
 |---------|----------------------|---------------------------|
 | Static provider id | `maptiler` \| `mapbox` | `mapbox` \| `apple` |
-| Registry | `configureUIProviders` | `GeoKitMapProviderRegistry.configure(provider:mapbox:apple:)` |
-| Env | `GEOKIT_MAP_PROVIDER`, `MAP_PROVIDER` | Same + `Info.plist` |
-| Mapbox runtime | `mapbox-provider.ts` | `GeoKitUIMapbox/` |
-| Apple runtime | — | `GeoKitUI/Providers/Apple/` |
+| Registry | `configureUIProviders` | `WaystoneMapProviderRegistry.configure(provider:mapbox:apple:)` |
+| Env | `WAYSTONE_MAP_PROVIDER`, `MAP_PROVIDER` | Same + `Info.plist` |
+| Mapbox runtime | `mapbox-provider.ts` | `WaystoneUIMapbox/` |
+| Apple runtime | — | `WaystoneUI/Providers/Apple/` |
 
 
 ## Provider switching
 
 ```swift
-import GeoKitContract
+import WaystoneContract
 
 / Global default (before map content mounts)
-GeoKitMapProviderRegistry.configure(provider: .apple, apple: .init(mapStyle: .standard))
+WaystoneMapProviderRegistry.configure(provider: .apple, apple: .init(mapStyle: .standard))
 
 / Per-map override
 MapContentRequest(
@@ -30,9 +30,9 @@ MapContentRequest(
 )
 ```
 
-Env / Info.plist: `GEOKIT_MAP_PROVIDER=apple` or `mapbox` (aliases: `mapkit`, `apple-maps`).
+Env / Info.plist: `WAYSTONE_MAP_PROVIDER=apple` or `mapbox` (aliases: `mapkit`, `apple-maps`).
 
-Registration: `GeoKitRegister.activate()` wires both `GeoKitMapboxBootstrap` and `GeoKitAppleProviderRegistration`.
+Registration: `WaystoneRegister.activate()` wires both `WaystoneMapboxBootstrap` and `WaystoneAppleProviderRegistration`.
 
 ---
 
@@ -40,7 +40,7 @@ Registration: `GeoKitRegister.activate()` wires both `GeoKitMapboxBootstrap` and
 
 Legend: **✅** both providers · **🟡** partial / different behavior · **❌** not supported · **➖** N/A on Swift
 
-Scope: **Places / card map shell** (`GeoKitMapContent`, lifecycle, pins). Not the full web `gk-*` component library.
+Scope: **Places / card map shell** (`WaystoneMapContent`, lifecycle, pins). Not the full web `gk-*` component library.
 
 ### Map shell (contract lifecycle)
 
@@ -48,11 +48,11 @@ Scope: **Places / card map shell** (`GeoKitMapContent`, lifecycle, pins). Not th
 |---------|--------|-------|-------|
 | Placeholder phase | ✅ | ✅ | `MapContentPhase` |
 | Snapshot phase | ✅ | ✅ | Provider-specific capture |
-| Live phase | ✅ | ✅ | `GeoKitMapboxMapContent` / `GeoKitMapKitMapContent` |
+| Live phase | ✅ | ✅ | `WaystoneMapboxMapContent` / `WaystoneMapKitMapContent` |
 | Provider registry + per-map id | ✅ | ✅ | `MapProviderId` |
 | Env / Info.plist default | ✅ | ✅ | Default **mapbox** |
 | Bootstrap | ✅ | ➖ | Mapbox: token + SDK init; Apple: no token step |
-| `GeoKitMapBootstrap.prepare()` | ✅ | ✅ | Dispatches to registered provider |
+| `WaystoneMapBootstrap.prepare()` | ✅ | ✅ | Dispatches to registered provider |
 
 ### Card map UX
 
@@ -74,65 +74,65 @@ Scope: **Places / card map shell** (`GeoKitMapContent`, lifecycle, pins). Not th
 |---------|--------|-------|-------|
 | Custom style URI | ✅ | ❌ | `mapStyleURI` on request — Mapbox only |
 | Built-in map styles | ✅ | ✅ | Mapbox Studio URI vs `AppleMapsProviderConfig.MapStyle` (`standard`, `imagery`, `hybrid`) |
-| Transit / POI label tuning | ✅ | ➖ | `GeoKitMapboxStyleImportConfigurator` |
+| Transit / POI label tuning | ✅ | ➖ | `WaystoneMapboxStyleImportConfigurator` |
 
 ### Snapshots
 
 | Feature | Mapbox | Apple | Notes |
 |---------|--------|-------|-------|
-| Card peek snapshot capture | ✅ | ✅ | `GeoKitSnapshotCaptureRegistry` |
-| Pin compositing on snapshot | ✅ | ✅ | `GeoKitSnapshotPinDraw` |
+| Card peek snapshot capture | ✅ | ✅ | `WaystoneSnapshotCaptureRegistry` |
+| Pin compositing on snapshot | ✅ | ✅ | `WaystoneSnapshotPinDraw` |
 | Defer capture while live GL mounted | ✅ | ➖ | `MapSnapshotCaptureGate` — Mapbox only |
-| Live-map safe window | ✅ | ➖ | `GeoKitMapboxLiveMapRegistry` |
+| Live-map safe window | ✅ | ➖ | `WaystoneMapboxLiveMapRegistry` |
 
-### Map overlays (web geokit equivalents)
+### Map overlays (web waystone equivalents)
 
 | Feature | Mapbox | Apple | Notes |
 |---------|--------|-------|-------|
 | `gk-layer` / choropleth | ❌ | ❌ | Web only |
-| `gk-isochrone` on map | ❌ | ❌ | Web only; core math in `GeoKitCore` |
-| `gk-h3` viewport layer | ❌ | ❌ | Web only; H3 utils in `GeoKitCore` |
+| `gk-isochrone` on map | ❌ | ❌ | Web only; core math in `WaystoneCore` |
+| `gk-h3` viewport layer | ❌ | ❌ | Web only; H3 utils in `WaystoneCore` |
 | Route progress `line-gradient` | ❌ | ❌ | Web: `buildRouteProgressGradient`; not wired in Swift UI yet |
 | Custom GeoJSON layers | 🟡 | ❌ | Mapbox could add layers; not in card shell API |
 
-### Utilities (provider-agnostic — `GeoKitCore`)
+### Utilities (provider-agnostic — `WaystoneCore`)
 
 | Feature | Mapbox | Apple | Notes |
 |---------|--------|-------|-------|
 | `Interpolation.alongPath` | ✅ | ✅ | Same module |
 | `Bearing.randomPointInCircle` | ✅ | ✅ | |
-| `GeoKitColor` / `Easing` | ✅ | ✅ | |
-| `GeoKitRouteProgressGradient` | ✅ | ✅ | Expression builder; map wiring TBD |
-| `GeoKitMapViewportSettledCoordinator` | ✅ | ✅ | Generic coordinator |
-| `GeoKitMapboxViewportSettled.observe` | ✅ | ➖ | Mapbox Maps SDK only |
+| `WaystoneColor` / `Easing` | ✅ | ✅ | |
+| `WaystoneRouteProgressGradient` | ✅ | ✅ | Expression builder; map wiring TBD |
+| `WaystoneMapViewportSettledCoordinator` | ✅ | ✅ | Generic coordinator |
+| `WaystoneMapboxViewportSettled.observe` | ✅ | ➖ | Mapbox Maps SDK only |
 
 ---
 
 
 ## Out of scope (both cores)
 
-Application data, auth, and integration tooling — host apps, not geokit cores.
+Application data, auth, and integration tooling — host apps, not waystone cores.
 
-Geo math (`interpolateAlongPath`, H3, distance, etc.) is provider-agnostic in `geokit` / `GeoKitCore`.
+Geo math (`interpolateAlongPath`, H3, distance, etc.) is provider-agnostic in `waystone` / `WaystoneCore`.
 
 ---
 
 ## Known Swift gaps (track here)
 
 - [ ] macOS map surface (today iOS-only despite `Package.swift` platforms)
-- [ ] Wire `GeoKitRouteProgressGradient` into a Mapbox line layer for commute/route UIs
+- [ ] Wire `WaystoneRouteProgressGradient` into a Mapbox line layer for commute/route UIs
 - [ ] Document when hosts should prefer Apple (no token, native UX) vs Mapbox (Studio styles)
 - [ ] Parity test matrix: same `MapContentRequest` on both providers (snapshot bytes / camera frame)
 - [ ] Apple: optional elevation / realistic style when MapKit adds stable APIs
 
 ---
 
-## Map cards — external live host (Places + GeoKitTestApp)
+## Map cards — external live host (Places + WaystoneTestApp)
 
 Live map content mounts **inside** the active card slot (stack center or expanded overlay). Expand/collapse animates the card chrome; the map is clipped to that slot.
 
 ### Host wiring
 
-1. `GeoKitCenterCardMediaStore.syncCollectionMedia` — focused static snapshot, then `liveCardID`.
-2. `GeoKitMapContentWithLifecycle` — resolves phase from `MapStagePolicy` + `MapLifecycleState`.
-3. Register providers via `GeoKitRegister.activate()` before first map mount.
+1. `WaystoneCenterCardMediaStore.syncCollectionMedia` — focused static snapshot, then `liveCardID`.
+2. `WaystoneMapContentWithLifecycle` — resolves phase from `MapStagePolicy` + `MapLifecycleState`.
+3. Register providers via `WaystoneRegister.activate()` before first map mount.

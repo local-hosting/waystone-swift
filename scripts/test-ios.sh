@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# GeoKitUIMapbox is iOS-only. Use xcodebuild on the iOS Simulator — not bare `swift test` on macOS.
+# WaystoneUIMapbox is iOS-only. Use xcodebuild on the iOS Simulator — not bare `swift test` on macOS.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="${TEST_IOS_DEST:-platform=iOS Simulator,name=iPhone 17 Pro}"
-SCHEME="${TEST_IOS_SCHEME:-GeoKit-Package}"
-TARGET="GeoKitUIMapboxTests"
+SCHEME="${TEST_IOS_SCHEME:-Waystone-Package}"
+TARGET="WaystoneUIMapboxTests"
 FILTER=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
