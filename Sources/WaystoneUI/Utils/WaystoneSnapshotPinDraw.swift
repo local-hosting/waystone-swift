@@ -158,7 +158,14 @@ public enum WaystoneSnapshotPinDraw {
     private static func drawPinImage(_ image: NSImage, anchor: CGPoint) {
         let size = image.size
         let origin = CGPoint(x: anchor.x - size.width / 2, y: anchor.y - size.height)
-        image.draw(at: origin, from: NSRect(origin: .zero, size: size), operation: .sourceOver, fraction: 1.0)
+        image.draw(
+            in: NSRect(origin: origin, size: size),
+            from: NSRect(origin: .zero, size: size),
+            operation: .sourceOver,
+            fraction: 1.0,
+            respectFlipped: true,
+            hints: nil
+        )
     }
     #endif
 
