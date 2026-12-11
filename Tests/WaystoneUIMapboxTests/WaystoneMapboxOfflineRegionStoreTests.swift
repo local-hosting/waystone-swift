@@ -1,6 +1,6 @@
 #if os(iOS) || os(visionOS)
 import WaystoneContract
-import WaystoneUIMapbox
+@testable import WaystoneUIMapbox
 import MapboxMaps
 import XCTest
 
@@ -20,7 +20,12 @@ final class WaystoneMapboxOfflineRegionStoreTests: XCTestCase {
             offlineManager: offlineManager
         )
         XCTAssertNotNil(options)
-        XCTAssertEqual(options?.descriptors.count, 1)
+        XCTAssertEqual(options?.descriptors?.count, 1)
+        let descriptorOptions = WaystoneMapboxOfflineRegionStore.makeTilesetDescriptorOptions(
+            request: normalized,
+            styleURI: .standard
+        )
+        XCTAssertNotNil(descriptorOptions?.stylePackOptions)
     }
 }
 #endif

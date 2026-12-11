@@ -187,14 +187,28 @@ public final class WaystoneMapboxOfflineRegionStore {
         styleURI: StyleURI,
         offlineManager: OfflineManager
     ) -> TilesetDescriptor? {
+        guard let options = makeTilesetDescriptorOptions(request: request, styleURI: styleURI) else {
+            return nil
+        }
+        return offlineManager.createTilesetDescriptor(for: options)
+    }
+
+    static func makeTilesetDescriptorOptions(
+        request: MapOfflinePrefetchRequest,
+        styleURI: StyleURI
+    ) -> TilesetDescriptorOptions? {
         let minZoom = UInt8(clamping: request.zoomRange.minZoom)
         let maxZoom = UInt8(clamping: request.zoomRange.maxZoom)
-        let options = TilesetDescriptorOptions(
+        guard let stylePackOptions = StylePackLoadOptions(
+            glyphsRasterizationMode: .ideographsRasterizedLocally,
+            acceptExpired: true
+        ) else { return nil }
+        return TilesetDescriptorOptions(
             styleURI: styleURI,
             zoomRange: minZoom ... maxZoom,
-            tilesets: nil
+            tilesets: nil,
+            stylePackOptions: stylePackOptions
         )
-        return offlineManager.createTilesetDescriptor(for: options)
     }
 
     static func boundingPolygon(for bounds: MapOfflineBounds) -> Polygon {
