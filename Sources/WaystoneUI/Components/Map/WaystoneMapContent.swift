@@ -59,6 +59,7 @@ public struct WaystoneMapContentWithLifecycle: View {
     let mapProviderId: MapProviderId?
     let selectedPinId: UUID?
     let offlineContext: MapOfflineContextLoad?
+    let cameraFrame: MapCameraFrame?
 
     public init(
         id: String,
@@ -72,7 +73,8 @@ public struct WaystoneMapContentWithLifecycle: View {
         showUserPuck: Bool = false,
         mapProviderId: MapProviderId? = nil,
         selectedPinId: UUID? = nil,
-        offlineContext: MapOfflineContextLoad? = nil
+        offlineContext: MapOfflineContextLoad? = nil,
+        cameraFrame: MapCameraFrame? = nil
     ) {
         self.id = id
         self.policy = policy
@@ -86,6 +88,7 @@ public struct WaystoneMapContentWithLifecycle: View {
         self.mapProviderId = mapProviderId
         self.selectedPinId = selectedPinId
         self.offlineContext = offlineContext
+        self.cameraFrame = cameraFrame
     }
 
     public var body: some View {
@@ -101,6 +104,7 @@ public struct WaystoneMapContentWithLifecycle: View {
                 pins: pins,
                 showUserPuck: showUserPuck,
                 mapProviderId: mapProviderId,
+                cameraFrame: cameraFrame,
                 selectedPinId: selectedPinId,
                 offlineContext: offlineContext
             )
