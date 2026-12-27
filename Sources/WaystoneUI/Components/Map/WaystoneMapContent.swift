@@ -6,12 +6,27 @@ import SwiftUI
 /// Top-level map view — routes to registered map providers (Mapbox via WaystoneUIMapbox, Apple via WaystoneUI).
 public struct WaystoneMapContent: View {
     let request: MapContentRequest
+    @Environment(\.waystoneSavedCamera) private var savedCamera
 
     public init(request: MapContentRequest) {
         self.request = request
     }
 
     public var body: some View {
+        if let savedCamera {
+            WaystoneSavedCameraContent(
+                store: savedCamera.store,
+                request: request,
+                persistenceID: savedCamera.mapID ?? request.id
+            ) { resolved in
+                mapContent(request: resolved)
+            }
+        } else {
+            mapContent(request: request)
+        }
+    }
+
+    private func mapContent(request: MapContentRequest) -> some View {
         Group {
             if let content = WaystoneMapProviderContentRegistry.content(for: request) {
                 content
@@ -59,6 +74,7 @@ public struct WaystoneMapContentWithLifecycle: View {
     let mapProviderId: MapProviderId?
     let selectedPinId: UUID?
     let offlineContext: MapOfflineContextLoad?
+    let cameraFrame: MapCameraFrame?
 
     public init(
         id: String,
@@ -72,7 +88,8 @@ public struct WaystoneMapContentWithLifecycle: View {
         showUserPuck: Bool = false,
         mapProviderId: MapProviderId? = nil,
         selectedPinId: UUID? = nil,
-        offlineContext: MapOfflineContextLoad? = nil
+        offlineContext: MapOfflineContextLoad? = nil,
+        cameraFrame: MapCameraFrame? = nil
     ) {
         self.id = id
         self.policy = policy
@@ -86,6 +103,7 @@ public struct WaystoneMapContentWithLifecycle: View {
         self.mapProviderId = mapProviderId
         self.selectedPinId = selectedPinId
         self.offlineContext = offlineContext
+        self.cameraFrame = cameraFrame
     }
 
     public var body: some View {
@@ -101,6 +119,7 @@ public struct WaystoneMapContentWithLifecycle: View {
                 pins: pins,
                 showUserPuck: showUserPuck,
                 mapProviderId: mapProviderId,
+                cameraFrame: cameraFrame,
                 selectedPinId: selectedPinId,
                 offlineContext: offlineContext
             )

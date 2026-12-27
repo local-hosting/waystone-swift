@@ -1,4 +1,4 @@
-module Ch3 {
+module WaystoneH3FFI {
   header "h3api.h"
   export *
 }

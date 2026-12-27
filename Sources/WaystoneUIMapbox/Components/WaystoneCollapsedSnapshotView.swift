@@ -10,6 +10,7 @@ struct WaystoneCollapsedSnapshotView: View {
     let request: MapContentRequest
     @Binding var viewport: Viewport
     @Binding var snapshot: UIImage?
+    @Environment(\.waystoneSavedCamera) private var savedCameraState
     @State private var lastCacheKey: String?
     @State private var refreshTask: Task<Void, Never>?
 
@@ -29,6 +30,11 @@ struct WaystoneCollapsedSnapshotView: View {
             .frame(width: size.width, height: size.height)
             .onAppear { refreshSnapshot(size: size) }
             .onChange(of: size) { _, newSize in refreshSnapshot(size: newSize) }
+            .onChange(of: viewport) { _, _ in
+                if savedCameraState != nil {
+                    refreshSnapshot(size: size)
+                }
+            }
             .onChange(of: request.id) { _, _ in
                 lastCacheKey = nil
                 refreshSnapshot(size: size)

@@ -63,6 +63,26 @@ struct WaystoneMapboxMapContent: View {
                 selectedPinId = pinId
             }
             .preference(key: WaystoneSelectedPinIdKey.self, value: selectedPinId)
+            .modifier(
+                WaystoneSavedCameraAttachment(request: request) { frame in
+                    appliedCameraFrame = frame
+                    viewport = WaystoneMapViewport.from(frame)
+                    zoomLevel = Float(frame.zoom)
+                    currentZoom = CGFloat(frame.zoom)
+                }
+            )
+            .modifier(
+                WaystoneMapControllerAttachment(
+                    mapID: request.id,
+                    initialCamera: MapCameraFrameResolver.resolve(for: request),
+                    applyCamera: { frame in
+                        appliedCameraFrame = frame
+                        withViewportAnimation(.easeInOut(duration: 0.4)) {
+                            viewport = WaystoneMapViewport.from(frame)
+                        }
+                    }
+                )
+            )
     }
 
 
