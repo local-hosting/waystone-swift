@@ -9,6 +9,7 @@ struct WaystoneMapKitSnapshotView: View {
     let request: MapContentRequest
     @Binding var position: MapCameraPosition
     @Binding var snapshot: WaystonePlatformImage?
+    @Environment(\.waystoneSavedCameraState) private var savedCameraState
     @State private var lastCacheKey: String?
     @State private var refreshTask: Task<Void, Never>?
     @State private var captureAttemptsExhausted = false
@@ -34,6 +35,11 @@ struct WaystoneMapKitSnapshotView: View {
             .frame(width: size.width, height: size.height)
             .onAppear { refreshSnapshot(size: size) }
             .onChange(of: size) { _, newSize in refreshSnapshot(size: newSize) }
+            .onChange(of: position) { _, _ in
+                if savedCameraState != nil {
+                    refreshSnapshot(size: size)
+                }
+            }
             .onChange(of: request.id) { _, _ in
                 lastCacheKey = nil
                 captureAttemptsExhausted = false

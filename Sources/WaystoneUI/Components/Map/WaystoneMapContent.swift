@@ -6,12 +6,27 @@ import SwiftUI
 /// Top-level map view — routes to registered map providers (Mapbox via WaystoneUIMapbox, Apple via WaystoneUI).
 public struct WaystoneMapContent: View {
     let request: MapContentRequest
+    @Environment(\.waystoneSavedCamera) private var savedCamera
 
     public init(request: MapContentRequest) {
         self.request = request
     }
 
     public var body: some View {
+        if let savedCamera {
+            WaystoneSavedCameraContent(
+                store: savedCamera.store,
+                request: request,
+                persistenceID: savedCamera.mapID ?? request.id
+            ) { resolved in
+                mapContent(request: resolved)
+            }
+        } else {
+            mapContent(request: request)
+        }
+    }
+
+    private func mapContent(request: MapContentRequest) -> some View {
         Group {
             if let content = WaystoneMapProviderContentRegistry.content(for: request) {
                 content

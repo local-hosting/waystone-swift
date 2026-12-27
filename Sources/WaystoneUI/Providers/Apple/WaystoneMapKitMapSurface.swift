@@ -208,6 +208,7 @@ struct WaystoneMapKitMapSurface: View {
                 latitude: camera.centerCoordinate.latitude
             )
             zoomLevel = Float(zoom)
+            WaystoneLiveCameraCache.note(WaystoneMapKitCamera.frame(from: camera), for: request.id)
         }
         .onMapCameraChange(frequency: .onEnd) { context in
             if pinsLayoutSettling {
