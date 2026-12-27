@@ -71,3 +71,7 @@ Full matrix: [`platforms.md`](platforms.md).
 - `WaystoneMapViewportSettledCoordinator` / `WaystoneMapboxViewportSettled` ↔ `onMapViewportSettled`
 
 Offline: [`offline.md`](offline.md) · [waystone `offline.md`](../waystone/docs/offline.md).
+
+## Saved map positions
+
+Use `MapCameraPersistPort` to supply host storage, `WaystoneSavedCameraStore` with `.waystoneSavedCameras(_:mapID:)` to restore saved cameras in card and expanded maps, and `WaystoneMapControls` to show **Save map position**. This mirrors `createSavedMapCamera` from `@local-hosting/waystone/core/map-session`.
